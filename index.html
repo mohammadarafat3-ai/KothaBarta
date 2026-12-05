@@ -417,8 +417,30 @@ const STEPS=[
 {k:'alg',lbl:['এলার্জি','Allergies'],q:V('কোনো ওষুধ বা খাবারে এলার্জি আছে?','Any allergies to medicines or food?'),ch:[['নেই','None'],['পেনিসিলিন','Penicillin'],['চিংড়ি / সামুদ্রিক খাবার','Shellfish']]},
 {k:'end',lbl:['অন্যান্য','Anything else'],q:V('শেষ প্রশ্ন: ডাক্তারকে আর কিছু জানাতে চান?','Last one: anything else you want the doctor to know?'),ch:[['আর কিছু না','Nothing more']]}];
 const ST=['ধাপ','Step'],READY=['প্রস্তুত ✓','Ready ✓'];
+const DONE_MSG={
+ bn:'ধন্যবাদ! আপনার তথ্য ডাক্তারের জন্য প্রস্তুত। ডান পাশে সারাংশ দেখুন।',
+ en:'Thank you! Your information is ready for the doctor. See the summary on the right.'
+};
 const num=n=>L==='bn'?Number(n).toLocaleString('bn-BD'):String(n);
 const q=s=>s.q[L==='en'?'en':'bn']&&(L==='en'?s.q.en:(s.q[D]||s.q.bn));
+const trChip=(s,v)=>{
+ if(!s||!s.ch)return v;
+ const hit=s.ch.find(x=>x[0]===v||x[1]===v);
+ return hit?hit[L==='bn'?0:1]:v;
+};
+
+function syncChatLang(){
+ $$('#msgs .m').forEach(m=>{
+  const idx=Number(m.dataset.idx);
+  if(m.dataset.kind==='q'&&STEPS[idx])m.textContent=q(STEPS[idx]);
+  else if(m.dataset.kind==='a'&&STEPS[idx]){
+   const translated=trChip(STEPS[idx],m.dataset.raw);
+   m.textContent=translated;
+   A[STEPS[idx].k]=translated;
+  }else if(m.dataset.kind==='done')m.textContent=DONE_MSG[L];
+ });
+ if(!$('#ready').hidden)$('#step').textContent='✓';
+}
 
 function applyLang(){
  document.documentElement.lang=L;
@@ -430,24 +452,34 @@ function applyLang(){
  const w=(L==='bn'?'কথা বলুন, আমরা সাজিয়ে দেব':'Say it your way, we\'ll organise it').split(' ');
  $('#h1').innerHTML=w.map((x,n)=>`<span class="w" style="animation-delay:${n*.12}s">${x}</span>`).join(' ');
  $('#step').textContent=ST[L==='bn'?0:1]+' '+num(Math.min(i+1,STEPS.length))+'/'+num(STEPS.length);
+ syncChatLang();
  drawn.clear();$('#sum').innerHTML='';render();post();
 }
-function say(text,who){const d=document.createElement('div');d.className='m '+who;d.textContent=text;$('#msgs').append(d);$('#msgs').scrollTop=1e5}
+function say(text,who,meta={}){
+ const d=document.createElement('div');
+ d.className='m '+who;
+ if(meta.kind)d.dataset.kind=meta.kind;
+ if(meta.idx!==undefined)d.dataset.idx=meta.idx;
+ if(meta.raw!==undefined)d.dataset.raw=meta.raw;
+ d.textContent=text;
+ $('#msgs').append(d);$('#msgs').scrollTop=1e5;
+}
 function chips(){const c=$('#chips');c.innerHTML='';const s=STEPS[i];if(!s||!s.ch)return;s.ch.forEach((x,n)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.style.animationDelay=n*.05+'s';b.textContent=x[L==='bn'?0:1];b.onclick=()=>send(b.textContent);c.append(b)})}
 function ask(){
- const s=STEPS[i];$('#chips').innerHTML='';
+ const cur=i,s=STEPS[cur];$('#chips').innerHTML='';
  if(!s){return finish()}
- const t=document.createElement('div');t.className='m bot dots';t.innerHTML='<span></span><span></span><span></span>';$('#msgs').append(t);$('#msgs').scrollTop=1e5;
- setTimeout(()=>{t.remove();say(q(s),'bot');chips();$('#step').textContent=ST[L==='bn'?0:1]+' '+num(i+1)+'/'+num(STEPS.length);$('#inp').focus({preventScroll:true})},750);
+ const t=document.createElement('div');t.className='m bot dots';t.dataset.idx=cur;t.innerHTML='<span></span><span></span><span></span>';$('#msgs').append(t);$('#msgs').scrollTop=1e5;
+ setTimeout(()=>{t.remove();say(q(s),'bot',{kind:'q',idx:cur});chips();$('#step').textContent=ST[L==='bn'?0:1]+' '+num(cur+1)+'/'+num(STEPS.length);$('#inp').focus({preventScroll:true})},750);
 }
 function send(v){
  v=v.trim();if(!v||!STEPS[i])return;
- say(v,'me');A[STEPS[i].k]=v;i++;
+ const cur=i;
+ say(v,'me',{kind:'a',idx:cur,raw:v});A[STEPS[cur].k]=v;i++;
  $('#bar').style.width=(i/STEPS.length*100)+'%';
  render();ask();
 }
 function finish(){
- say(L==='bn'?'ধন্যবাদ! আপনার তথ্য ডাক্তারের জন্য প্রস্তুত। ডান পাশে সারাংশ দেখুন।':'Thank you! Your information is ready for the doctor. See the summary on the right.','bot');
+ say(DONE_MSG[L],'bot',{kind:'done'});
  $('#ready').hidden=false;$('#acts').hidden=false;$('#step').textContent='✓';
 }
 
@@ -483,7 +515,7 @@ function plain(){
 }
 $('#f').onsubmit=e=>{e.preventDefault();send($('#inp').value);$('#inp').value=''};
 $$('[data-l]').forEach(b=>b.onclick=()=>{L=b.dataset.l;$$('[data-l]').forEach(x=>x.classList.toggle('on',x.dataset.l===L));applyLang();chips();$$('.dd.open').forEach(x=>x.classList.remove('open'))});
-$('#dia').onchange=e=>{D=e.target.value;if(D!=='base'&&L==='en')document.querySelector('[data-l=bn]').click()};
+$('#dia').onchange=e=>{D=e.target.value;if(D!=='base'&&L==='en')document.querySelector('[data-l=bn]').click();else syncChatLang()};
 $('#copy').onclick=async()=>{await navigator.clipboard.writeText(plain());$('#copy').textContent=L==='bn'?'কপি হয়েছে ✓':'Copied ✓'};
 $('#redo').onclick=()=>{A={};i=0;drawn.clear();$('#msgs').innerHTML='';$('#bar').style.width='0';$('#ready').hidden=true;$('#acts').hidden=true;render();ask()};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;

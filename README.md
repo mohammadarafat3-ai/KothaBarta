@@ -72,5 +72,34 @@ To keep everything transparent for the hackathon judges, here is every external 
 
 ### AI & NLP Disclosure
 * **How the Current Prototype Works:** Right now, symptom tagging, history sorting, and red-flag detection inside `index.html` run 100% locally in JavaScript using rule-based keyword matching (`SY` & `HX`) and a 9-step question flow (`STEPS`). **No live external LLM or medical API is called during runtime in this static version.**
-* **AI Help During Building:** We used generative AI tools while building the hackathon prototype to brainstorm UI layouts, draft regional Bangla phrasing, and clean up our documentation.
+* **AI Help During Building:** Most of the UI design, layout decisions, custom CSS styling, and interactive JavaScript logic were crafted humanly by our team, with light generative AI assistance used only for brainstorming, refining regional Bangla phrasing, and polishing documentation—not full AI code generation.
 * **Next Step (Real AI Backend):** In our full version, the keyword matcher in `render()` swaps out for a dialect-normalization prompt and a structured-JSON LLM pipeline with strict rules against making medical diagnoses.
+
+
+## 5. License
+
+This project is licensed under the **MIT License**.
+
+```text
+MIT License
+
+Copyright (c) 2026 Kotha Barta Team
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

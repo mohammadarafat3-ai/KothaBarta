@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotha Barta | কথা বার্তা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#073652;
+ --mute:#42677d;
+ --violet:#0077B3;
+ --violet2:#A0D3E8;
+ --lav:#E6F7FF;
+ --peach:#B2E0E6;
+ --coral:#e5484d;
+ --line:#cbe7f2;
+ --bg:#F0F8FF;
+ --r:24px;
+ --navy:#052e46;
+ --pink:#0077B3;
+ --lime:#B2E0E6;
+ --teal:#A0D3E8;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Hind Siliguri",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem}
+.logo svg{width:34px;height:34px}
+.tools{display:flex;gap:8px;align-items:center}
+.seg{display:flex;background:var(--lav);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;padding:5px 14px;border-radius:99px;cursor:pointer;font-weight:600;font-size:.85rem;transition:.25s}
+.seg button.on{background:#fff;box-shadow:0 2px 8px rgba(0,119,179,.22);color:var(--violet)}
+select{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:.85rem;max-width:150px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--violet);color:#fff;border:0;border-radius:99px;padding:14px 28px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 10px 24px -8px rgba(0,119,179,.65)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px -8px rgba(0,119,179,.75)}
+.btn.ghost{background:#fff;color:var(--violet);box-shadow:inset 0 0 0 1.5px var(--violet2)}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,72,77,.6)}100%{box-shadow:0 0 0 12px rgba(229,72,77,0)}}
+.app{padding:72px 0;background:linear-gradient(180deg,var(--lav),var(--bg))}
+.app h2,.sdg h2{font-size:clamp(1.6rem,3.5vw,2.3rem);line-height:1.3;margin-bottom:8px}
+.sub{color:var(--mute);margin-bottom:28px}
+.agrid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+.card{background:#fff;border-radius:var(--r);border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(7,54,82,.25);overflow:hidden;display:flex;flex-direction:column}
+.chead{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
+.prog{height:4px;background:var(--lav)}
+.prog b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--violet2));transition:width .7s cubic-bezier(.3,.9,.3,1)}
+#msgs{height:420px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.m{max-width:85%;padding:12px 16px;border-radius:20px;animation:pop .45s cubic-bezier(.2,1.3,.4,1);white-space:pre-wrap}
+.m.bot{background:var(--lav);border-bottom-left-radius:6px;align-self:flex-start}
+.m.me{background:var(--violet);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.92)}}
+.dots{display:flex;gap:5px;padding:16px}
+.dots span{width:8px;height:8px;border-radius:50%;background:var(--violet2);animation:dot 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-7px);opacity:.4}}
+#chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 12px;min-height:8px}
+.chip{border:1.5px solid var(--violet2);background:#fff;color:var(--violet);border-radius:99px;padding:6px 14px;cursor:pointer;font-weight:500;font-size:.9rem;animation:pop .4s backwards;transition:.2s}
+.chip:hover{background:var(--violet);color:#fff;transform:translateY(-2px)}
+form{display:flex;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--line)}
+form input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:99px;padding:12px 18px;background:var(--bg)}
+form input:focus{border-color:var(--violet);outline:0}
+.ib{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:var(--lav);color:var(--violet);display:grid;place-items:center;font-size:1.1rem;transition:.2s;flex:none}
+.ib.go{background:var(--violet);color:#fff}
+.ib:hover{transform:scale(1.1)}
+.ib.rec{background:var(--coral);color:#fff;animation:pulse 1.2s infinite}
+#sum{padding:20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.empty{color:var(--mute);text-align:center;padding:40px 10px}
+.sec{border-left:3px solid var(--violet2);padding:2px 0 2px 14px;animation:slide .6s cubic-bezier(.2,.9,.3,1)}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}}
+.sec h4{font-size:.8rem;color:var(--mute);font-weight:600}
+.sec p{font-size:.98rem}
+.sec .q{color:var(--mute);font-size:.85rem;font-style:italic}
+.pill{display:inline-block;background:var(--lav);color:var(--violet);border:1px solid var(--violet2);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:600;margin:0 6px 4px 0}
+.pill.red{background:#ffe6e2;color:#b3262b;border-color:#f8b4b4;font-weight:600}
+.flag{background:#ffe6e2;color:#a3191e;border-radius:16px;padding:12px 16px;font-weight:600;animation:shake .6s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.note{font-size:.8rem;color:var(--mute);padding:12px 20px;background:var(--bg);border-top:1px solid var(--line)}
+.acts{display:flex;gap:8px;padding:0 20px 16px;flex-wrap:wrap}
+.acts .btn{padding:9px 18px;font-size:.88rem}
+.ok{background:var(--lav);color:var(--violet);border:1px solid var(--violet2);border-radius:99px;padding:2px 12px;font-size:.8rem;animation:pop .5s}
+.sdg{padding:72px 0;background:var(--bg)}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.sg div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .3s}
+.sg div:hover{transform:translateY(-6px);border-color:var(--violet2)}
+.sg b{display:block;margin-bottom:6px;color:var(--violet)}
+.sg p{color:var(--mute);font-size:.95rem}
+footer{padding:28px 0;text-align:center;color:var(--mute);font-size:.88rem;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .w{opacity:1;transform:none}}
+
+header{position:fixed;top:0;left:0;right:0;z-index:30;color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+header.solid{background:rgba(240,248,255,.85);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);color:var(--ink);box-shadow:0 1px 0 var(--line),inset 0 -1px 0 rgba(255,255,255,.8)}
+header:not(.solid) .seg{background:rgba(255,255,255,.2)}
+header:not(.solid) .seg button{color:#fff}
+header:not(.solid) .seg button.on{background:#fff;color:var(--violet)}
+header:not(.solid) .logo small{color:rgba(255,255,255,.75)!important}
+header:not(.solid) select{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff}
+header:not(.solid) select option{color:var(--ink)}
+.hero{position:relative;min-height:680px;display:flex;align-items:center;color:#fff;overflow:hidden;padding:110px 0 150px}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 35%;transform:scale(1.08);animation:kb 18s ease-out forwards;z-index:-2}
+@keyframes kb{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,46,70,.88) 0%,rgba(0,119,179,.58) 42%,rgba(0,119,179,.08) 72%),linear-gradient(0deg,rgba(5,46,70,.55),transparent 40%)}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;opacity:.92;margin-bottom:18px}
+h1{font-size:clamp(2.2rem,5vw,3.7rem);line-height:1.22;font-weight:600;letter-spacing:-.02em;max-width:11em}
+h1 .w{display:inline-block;opacity:0;transform:translateY(24px) rotate(2deg);animation:rise .8s cubic-bezier(.2,.9,.3,1.2) forwards}
+.lead{margin:20px 0 28px;font-size:1.05rem;max-width:28em;opacity:.92}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn.ghost.lt{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.mq{background:#F0F8FF;padding:26px 0 8px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mt{display:flex;width:max-content;gap:48px;animation:mq 34s linear infinite}
+.mq:hover .mt{animation-play-state:paused}
+.mt span{font-size:1.35rem;font-weight:700;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:10px;opacity:.85}
+.mt span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--violet2)}
+.mt span.lt{font-weight:500;color:var(--mute)}
+@keyframes mq{to{transform:translateX(calc(-50% - 24px))}}
+.facts{text-align:center;max-width:820px;margin:0 auto;padding:20px 20px 56px;font-size:1.05rem;background:#F0F8FF}
+.facts b{color:var(--violet)}
+.facts{width:100%;max-width:none}.facts p{max-width:820px;margin:0 auto}
+.app{padding-top:72px}
+@media(max-width:900px){.agrid,.sg{grid-template-columns:1fr}header select{display:none}#msgs{height:55vh;min-height:340px}
+ .hero{padding:96px 0 32px;display:block}.sim{position:static;width:auto;padding:28px 20px 0}.hero>img{object-position:80% 30%}
+ .hero::before{background:linear-gradient(180deg,rgba(5,46,70,.84),rgba(0,119,179,.58) 60%,rgba(5,46,70,.88))}}
+@media(prefers-reduced-motion:reduce){.hero>img{transform:none}.row{opacity:1}}
+
+/* ---- glass spotlight, pill nav, quote strip ---- */
+.glass{position:relative}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 65%);mix-blend-mode:soft-light}
+.glass:hover::after{opacity:1}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0 14px;margin-bottom:26px;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--mute)}
+.qa{display:flex;gap:8px;align-items:baseline;min-width:0}
+.qm{font-size:1.6rem;line-height:0;color:var(--violet);font-weight:700}
+#qt{transition:opacity .6s,transform .6s,filter .6s}
+#qt.vanish{opacity:0;transform:translateY(-8px);filter:blur(4px)}
+#date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.app{position:relative;overflow:hidden}
+.app>.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.65;z-index:0;animation:drift 16s ease-in-out infinite alternate;pointer-events:none}
+.app .b1{width:340px;height:340px;background:#A0D3E8;top:-80px;right:-60px}
+.app .b2{width:300px;height:300px;background:#B2E0E6;bottom:-60px;left:-80px;animation-delay:-7s}
+.app>.wrap{position:relative;z-index:1}
+@keyframes drift{to{transform:translate(-50px,40px) scale(1.15)}}
+footer{padding-bottom:96px}
+@media(max-width:560px){.strip{flex-direction:column;align-items:flex-start;gap:4px}}
+
+/* ---- header, chat sim, sections, footer ---- */
+#hn{position:relative;display:flex;gap:4px}
+#hp{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:99px;background:rgba(255,255,255,.22);opacity:0;z-index:0;transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1),opacity .25s}
+header.solid #hp{background:rgba(0,119,179,.09)}
+.dd{position:relative;z-index:1}
+.ddb{background:none;border:0;padding:9px 16px;border-radius:99px;cursor:pointer;font-weight:500;font-size:.95rem;display:flex;align-items:center;gap:7px;color:inherit}
+#hn .ddb::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s}
+#hn .dd:hover .ddb::after,#hn .dd.open .ddb::after{transform:rotate(-135deg) translateY(-1px)}
+.ddm{position:absolute;top:calc(100% + 8px);left:0;min-width:220px;background:rgba(240,248,255,.92);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.95);color:var(--ink);border-radius:20px;padding:10px;box-shadow:0 24px 50px -16px rgba(7,54,82,.35);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top left;transition:opacity .25s,transform .3s cubic-bezier(.2,1,.3,1),visibility .25s}
+.ddm.r{left:auto;right:0;transform-origin:top right;min-width:150px}
+.ddm::before{content:"";position:absolute;top:-10px;left:0;right:0;height:10px}
+.dd:hover .ddm,.dd.open .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;transform:none}
+.ddm a,.ddm button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 14px;border-radius:12px;font-size:.95rem;font-weight:400;cursor:pointer;transition:background .2s,padding .25s}
+.ddm a:hover,.ddm button:hover{background:var(--lav);padding-left:20px}
+.ddm button.on{color:var(--violet);font-weight:600}
+.btn.sm{padding:10px 20px;font-size:.9rem}
+.tools{gap:12px}
+#burger{display:none;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:inherit;font-size:1.2rem;cursor:pointer;place-items:center}
+header.solid #burger{background:var(--lav)}
+.sim{position:absolute;right:max(20px,calc((100vw - 1180px)/2 + 20px));bottom:40px;width:min(380px,90vw);display:flex;flex-direction:column;gap:10px;transition:opacity .6s}
+.sim.fade{opacity:0}
+.bub{max-width:90%;padding:11px 15px;border-radius:16px;font-size:.84rem;font-weight:500;line-height:1.5;background:rgba(255,255,255,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.32);color:#fff;display:flex;gap:10px;align-items:flex-start;animation:pop .5s cubic-bezier(.2,1.3,.4,1);transition:opacity .6s,transform .6s}
+.bub.b,.bub.s{align-self:flex-start}.bub.u{align-self:flex-end}
+.bub i{font-style:normal;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.3);display:grid;place-items:center;font-size:.7rem;flex:none}
+.bub.c{background:none;border:0;backdrop-filter:none;align-self:center;font-style:italic;font-size:.75rem;padding:0}
+.bub.s{background:rgba(160,211,232,.32);border-color:rgba(178,224,230,.75)}
+.bub:nth-last-child(4){opacity:.4}
+.bub.gone{opacity:0;transform:translateY(-12px)}
+.dts u{display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin:0 2px;animation:dot 1s infinite}
+.dts u:nth-child(2){animation-delay:.15s}.dts u:nth-child(3){animation-delay:.3s}
+.cw{max-width:1000px;margin:0 auto;padding:0 20px}
+.ey{font-size:.78rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:14px}
+.cases h2,.how h2,.cta2 h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.25;font-weight:500;letter-spacing:-.01em}
+.cases{background:#E6F7FF;padding:88px 0}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+.cc{background:#F0F8FF;border-radius:20px;padding:28px;transition:transform .35s,background .35s,box-shadow .35s}
+.cc:hover{transform:translateY(-6px)}
+.cc svg{width:100%;height:130px;margin-bottom:22px}
+.cc h3{font-size:1.25rem;font-weight:600;margin-bottom:8px}
+.cc p{color:var(--mute);font-size:.98rem}
+.pu{animation:pulse2 2.4s ease-in-out infinite}.rf{animation:pulse 1.4s infinite}
+@keyframes pulse2{50%{opacity:.35}}
+.bar{transform-box:fill-box;transform-origin:center;animation:wave 1.2s ease-in-out infinite}
+@keyframes wave{50%{transform:scaleY(.35)}}
+.call{background:#F0F8FF;border:1px solid var(--line);border-radius:16px;padding:18px 22px;display:flex;gap:14px;align-items:center;margin-top:16px}
+.cta2{background:linear-gradient(135deg,#0077B3 0%,#A0D3E8 100%);color:#fff;text-align:center;padding:96px 20px}
+.cta2 p{opacity:.95;margin:12px 0 28px}
+footer{background:#F0F8FF;padding:72px 0 40px;text-align:left;border-top:1px solid var(--line)}
+.fc{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0 0 40px}
+.fc h4{font-size:.95rem;margin-bottom:12px}
+.fc a{display:block;color:var(--mute);font-size:.95rem;padding:4px 0;transition:color .2s,transform .2s}
+.fc a:hover{color:var(--violet);transform:translateX(4px)}
+.fb{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.sdgb{display:flex;gap:10px}.sdgb b{width:44px;height:44px;border-radius:8px;color:#fff;display:grid;place-items:center;font-size:1rem}
+.fb p{font-size:.88rem;color:var(--mute);max-width:520px}
+@media(max-width:900px){
+ .cg,.hs,.fc{grid-template-columns:1fr}.fc{grid-template-columns:1fr 1fr}
+ #burger{display:grid}.tools .btn.sm{display:none}
+ #hn{display:none;position:fixed;top:64px;left:0;right:0;background:#F0F8FF;color:var(--ink);padding:8px 24px 20px;flex-direction:column;gap:0;max-height:calc(100vh - 64px);overflow:auto;border-bottom:1px solid var(--line)}
+ header.menu #hn{display:flex}#hp{display:none}
+ #hn .ddb{pointer-events:none;font-weight:700;padding:14px 0 4px}
+ #hn .ddm{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;padding:0 0 6px;min-width:0;background:transparent;border:0}
+ #hn .ddm::before{display:none}
+}
+
+/* ---- animations & stepper ---- */
+[id]{scroll-margin-top:72px}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn:hover::after{left:130%}
+.tools .btn.sm{background:#fff;color:#0077B3;font-weight:700;box-shadow:0 8px 20px -8px rgba(5,46,70,.45)}
+header.solid .tools .btn.sm{background:linear-gradient(135deg,#0077B3,#45a6d5);color:#fff;box-shadow:0 10px 22px -8px rgba(0,119,179,.6)}
+.td{animation:dot 1s infinite}
+.flow{stroke-dasharray:4 4;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.alt.a,.alt.b{animation:alt 4s ease-in-out infinite}.alt.b{animation-delay:-2s}
+@keyframes alt{0%,42%{opacity:1}55%,92%{opacity:.18}100%{opacity:1}}
+.tk{--l:10;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:tick 6s ease infinite}
+@keyframes tick{0%{stroke-dashoffset:var(--l)}10%,85%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:var(--l)}}
+.arw{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(7px)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:popc 6s ease infinite}
+@keyframes popc{0%,30%{transform:scale(.6)}40%,85%{transform:scale(1)}100%{transform:scale(.6)}}
+.rip{transform-box:fill-box;transform-origin:center;opacity:0;animation:rip 2s ease-out infinite}
+@keyframes rip{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+.chp{animation:slidein 4.5s ease infinite}
+@keyframes slidein{0%{transform:translateX(-40px);opacity:0}22%,80%{transform:none;opacity:1}100%{transform:translateX(20px);opacity:0}}
+.scan{animation:scan 2.6s ease-in-out infinite;filter:drop-shadow(0 0 4px #fff)}
+@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(62px)}}
+.gd{padding:4px}.gd h4{font-size:1rem;margin-bottom:14px}
+.gs{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;margin-bottom:8px;font-size:.95rem;animation:hl 9s infinite}
+.gi{width:42px;height:42px;border-radius:13px;background:var(--lav);display:grid;place-items:center;flex:none;box-shadow:inset 0 1px 0 #fff,3px 3px 8px rgba(0,119,179,.16)}
+.gi svg{width:26px;height:26px;fill:none;stroke:var(--violet);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes hl{0%,30%{background:var(--lav)}34%,100%{background:transparent}}
+.car{fill:var(--violet);stroke:none;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.dr,.ck{stroke-dasharray:24;animation:drw 3s ease infinite}
+@keyframes drw{0%{stroke-dashoffset:24}40%,100%{stroke-dashoffset:0}}
+.fl{fill:#e5484d;stroke:none;animation:pulse 1.4s infinite}
+
+/* ---- 5-color coastal ice & ocean palette styling ---- */
+.btn{border:2px solid var(--navy);box-shadow:4px 4px 0 var(--navy)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--navy)}
+.btn.ghost{box-shadow:4px 4px 0 var(--navy)}
+.btn.ghost.lt{border-color:rgba(255,255,255,.65);box-shadow:none}
+.btn.ghost.lt:hover{box-shadow:none;background:rgba(255,255,255,.28)}
+.cta2 .btn{background:#F0F8FF;color:var(--navy);border-color:var(--navy);box-shadow:5px 5px 0 var(--navy)}
+.cta2 .btn:hover{background:#fff;box-shadow:8px 8px 0 var(--navy)}
+.prog b{background:linear-gradient(90deg,#0077B3,#A0D3E8)}
+.mt span:nth-child(4n+1)::before{background:#0077B3}
+.mt span:nth-child(4n+2)::before{background:#A0D3E8}
+.mt span:nth-child(4n+3)::before{background:#B2E0E6}
+.cc{border:2px solid var(--line)}
+.cc:hover{border-color:var(--navy);box-shadow:5px 5px 0 var(--navy)}
+.cc:nth-child(1):hover{background:#F0F8FF}
+.cc:nth-child(2):hover{background:#B2E0E6}
+.cc:nth-child(3):hover{background:#d7f1fa}
+.ln{font-weight:700}
+.pl{display:inline-block;background:#F0F8FF;color:var(--navy);border:2px solid var(--navy);border-radius:99px;padding:5px 16px;font:700 .72rem 'Space Mono',"Hind Siliguri",monospace;letter-spacing:.12em;text-transform:uppercase;box-shadow:3px 3px 0 var(--navy);margin-bottom:18px}
+.cases h2,.road h2,.app h2,.sdg h2,.rm h2,.cta2 h2{font-family:Syne,"Hind Siliguri",sans-serif;font-weight:800;letter-spacing:-.02em}
+.road{background:radial-gradient(rgba(0,119,179,.22) 1.3px,transparent 1.4px) 0 0/22px 22px,#B2E0E6;color:var(--navy);padding:88px 0;text-align:center}
+.rd{position:relative;margin-top:44px}
+.trk{position:absolute;left:12.5%;right:12.5%;top:20px;height:8px;border-radius:8px;background:rgba(5,46,70,.16)}
+.trk b{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#0077B3,#45a6d5,#E6F7FF);transition:width .8s cubic-bezier(.3,.9,.3,1)}
+.nodes{position:relative;display:grid;grid-template-columns:repeat(4,1fr)}
+.nd{background:none;border:0;cursor:pointer;display:grid;justify-items:center;gap:10px;color:var(--navy)}
+.nd i{width:48px;height:48px;border-radius:15px;background:#F0F8FF;border:2.5px solid var(--navy);box-shadow:3px 3px 0 var(--navy);display:grid;place-items:center;font:800 1rem Syne,"Hind Siliguri",sans-serif;font-style:normal;transition:transform .4s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s,box-shadow .3s}
+.nd span{font-weight:600;font-size:.92rem;opacity:.72;transition:opacity .3s}
+.nd:hover i{transform:translateY(-3px)}
+.nd.on i{background:#0077B3;color:#fff;transform:scale(1.14);box-shadow:3px 3px 0 var(--navy),0 0 0 9px rgba(0,119,179,.22)}
+.nd.on span{opacity:1;font-weight:700}
+.nd.done i{background:var(--navy);color:#E6F7FF}
+.rc{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:38px;text-align:left}
+.wc{background:#F0F8FF;border:2.5px solid var(--navy);border-radius:28px;box-shadow:8px 8px 0 var(--navy);padding:34px}
+.wc small{font:700 .72rem 'Space Mono',"Hind Siliguri",monospace;letter-spacing:.1em;color:var(--violet);text-transform:uppercase}
+.wc h3{font:800 clamp(1.6rem,3vw,2.1rem) Syne,"Hind Siliguri",sans-serif;margin:8px 0 10px;letter-spacing:-.02em}
+.wc p{color:var(--mute);max-width:30em}
+.wc .btn{margin-top:22px}
+.dc{background:linear-gradient(145deg,#A0D3E8 0%,#0077B3 100%);color:#fff;border:2.5px solid var(--navy);border-radius:28px;padding:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),8px 8px 0 var(--navy)}
+.dh{font:700 .72rem 'Space Mono',"Hind Siliguri",monospace;letter-spacing:.12em;text-transform:uppercase;color:#F0F8FF}
+.dc svg{width:100%;height:104px;margin:12px 0 6px;overflow:visible}
+.dc ul{list-style:none;padding:0;margin:8px 0 0}
+.dc li{display:flex;gap:12px;align-items:center;background:rgba(240,248,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(240,248,255,.38);border-radius:14px;padding:11px 14px;margin-bottom:9px;font-size:.93rem;animation:rowi .55s cubic-bezier(.2,1,.3,1) backwards}
+@keyframes rowi{from{opacity:0;transform:translateX(18px)}}
+.cb{width:20px;height:20px;border-radius:6px;background:rgba(240,248,255,.32);border:1px solid rgba(240,248,255,.55);display:grid;place-items:center;font-size:.7rem;flex:none}
+.sw{animation:swp .55s cubic-bezier(.2,1,.3,1)}
+@keyframes swp{from{opacity:0;transform:translateY(14px)}}
+.rm{padding:88px 0;text-align:center;background:#E6F7FF}
+.rs{color:var(--mute);margin:8px 0 44px}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.tl::before,.tl::after{content:"";position:absolute;top:15px;left:10%;height:3px;border-radius:3px}
+.tl::before{right:10%;background:rgba(5,46,70,.16)}
+.tl::after{width:0;background:linear-gradient(90deg,#0077B3,#A0D3E8);transition:width 1.6s cubic-bezier(.3,.9,.3,1)}
+.rm.in .tl::after{width:60%}
+.tn{position:relative;z-index:1}
+.tn i{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 14px;border-radius:50%;font-style:normal;font-size:.8rem;border:3px solid var(--navy);background:#F0F8FF}
+.tn.done i{background:var(--navy);color:#B2E0E6}
+.tn.now i{background:#0077B3;width:38px;height:38px;margin-top:-3px;animation:pulse 1.6s infinite}
+.rm.in .tn i{animation:popn .5s cubic-bezier(.3,1.6,.5,1) backwards}
+.rm.in .tn.now i{animation:popn .5s cubic-bezier(.3,1.6,.5,1) backwards,pulse 1.6s 1s infinite}
+.tn:nth-child(2) i{animation-delay:.3s!important}.tn:nth-child(3) i{animation-delay:.6s!important}.tn:nth-child(4) i{animation-delay:.9s!important}.tn:nth-child(5) i{animation-delay:1.2s!important}
+@keyframes popn{from{transform:scale(0)}}
+.lb{font-size:.95rem}
+.st{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:99px;font:700 .66rem 'Space Mono',"Hind Siliguri",monospace;letter-spacing:.08em;text-transform:uppercase}
+.tn.done .st{background:var(--navy);color:#B2E0E6}
+.tn.now .st{background:#0077B3;color:#fff;border:2px solid var(--navy)}
+.tn.next .st{background:#F0F8FF;color:#0077B3;border:1.5px solid #0077B3}
+@media(max-width:900px){.rc{grid-template-columns:1fr}.nd span{font-size:.72rem}.nd i{width:42px;height:42px}.trk{top:17px}
+ .tl{grid-template-columns:1fr;padding-left:6px}.tl::before{left:21px;right:auto;top:10px;bottom:10px;width:3px;height:auto}.tl::after{display:none}
+ .tn{display:flex;gap:14px;align-items:center;text-align:left;margin-bottom:22px}.tn i{margin:0;flex:none}.tn.now i{margin-top:0}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#0077B3"/><path d="M10 13a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-6l-5 5v-5h-1a4 4 0 0 1-4-4z" fill="#F0F8FF"/><circle cx="15" cy="17" r="1.6" fill="#0077B3"/><circle cx="20" cy="17" r="1.6" fill="#0077B3"/><circle cx="25" cy="17" r="1.6" fill="#0077B3"/></svg><span class="ln" data-en="Kotha Barta" data-bn="কথা বার্তা"></span></a><nav id="hn"><i id="hp"></i><div class="dd"><button class="ddb" data-en="Product" data-bn="প্রোডাক্ট"></button><div class="ddm"><a href="#app" data-en="Interview" data-bn="সাক্ষাৎকার"></a><a href="#app" data-en="Doctor dashboard" data-bn="ডাক্তারের ড্যাশবোর্ড"></a><a href="#how" data-en="How it works" data-bn="কীভাবে কাজ করে"></a><a href="#app" data-en="Voice &amp; dialects" data-bn="ভয়েস ও আঞ্চলিক ভাষা"></a></div></div><div class="dd"><button class="ddb" data-en="Who it helps" data-bn="কাদের জন্য"></button><div class="ddm"><a href="#cases" data-en="Patients" data-bn="রোগী"></a><a href="#cases" data-en="Doctors" data-bn="ডাক্তার"></a><a href="#cases" data-en="Every literacy level" data-bn="সব শিক্ষাস্তরের মানুষ"></a></div></div><div class="dd"><button class="ddb" data-en="Impact" data-bn="প্রভাব"></button><div class="ddm"><a href="#sdg" data-en="SDG 3 · Good health" data-bn="এসডিজি ৩ · সুস্বাস্থ্য"></a><a href="#sdg" data-en="SDG 10 · Fewer inequalities" data-bn="এসডিজি ১০ · বৈষম্য হ্রাস"></a><a href="#sdg" data-en="Not a diagnosis" data-bn="রোগ নির্ণয় নয়"></a></div></div></nav><div class="tools"><div class="dd"><button class="ddb gl" aria-label="Language">🌐 <span id="lb">EN</span></button><div class="ddm r"><button data-l="en" class="on">English</button><button data-l="bn">বাংলা</button></div></div><a class="btn sm" href="#app" data-en="Try it" data-bn="শুরু করুন"></a><button id="burger" aria-label="Menu">☰</button></div></div></header>
+
+
+<section class="hero" id="top">
+ <img src="hero.jpg" alt="পরিবারের সদস্যরা ফোনে স্বাস্থ্য তথ্য দেখছেন">
+ <div class="wrap">
+  <div class="eyebrow" data-bn="বাংলা + ইংরেজি · ৪টি আঞ্চলিক ধরন · ভয়েস ইনপুট" data-en="Bangla + English · 4 regional styles · Voice input"></div>
+  <h1 id="h1"></h1>
+  <p class="lead" data-bn="ডাক্তারের কাছে যাওয়ার আগে নিজের ভাষায় সমস্যার কথা বলুন। কথা বার্তা সেটা সাজিয়ে ডাক্তারের জন্য একটি পরিষ্কার সারাংশ বানিয়ে দেবে।" data-en="Before you see your doctor, describe what's wrong in your own words. Kotha Barta turns it into a clear summary for the doctor."></p>
+  <div class="cta"><a class="btn" href="#app" data-bn="কথা শুরু করুন" data-en="Start the conversation"></a><a class="btn ghost lt" href="#cases" data-bn="কীভাবে কাজ করে" data-en="How it helps"></a></div>
+ </div>
+ <div class="sim" id="sim" aria-hidden="true"></div>
+</section>
+<section class="mq" aria-hidden="true"><div class="mt" id="mt"></div></section>
+<section class="facts"><p data-bn="<b>৯টি সহজ প্রশ্নে</b> তৈরি হয় ডাক্তারের সারাংশ। <b>বাংলা ও ইংরেজি</b> মিশিয়ে বললেও চলে। <b>শ্বাসকষ্ট, বুকে ব্যথার</b> মতো লক্ষণ লাল চিহ্নে আলাদা হয়। কোনো রোগ নির্ণয় নয়, ডাক্তারই সিদ্ধান্ত নেন।" data-en="<b>Nine simple questions</b> build the doctor's summary. Mix <b>Bangla and English</b> freely. Symptoms like <b>breathlessness or chest pain</b> are flagged in red. No diagnosis, the doctor decides."></p></section>
+
+<section class="cases" id="cases"><div class="cw">
+ <div class="pl" data-en="01 · Who it helps" data-bn="০১ · কাদের জন্য"></div>
+ <h2 data-en="Built for the consultation room" data-bn="চেম্বারের জন্য তৈরি"></h2>
+ <div class="cg">
+ <div class="cc glass"><svg viewBox="0 0 300 130" fill="none" stroke="#073652" stroke-width="1.5" stroke-linecap="round"><rect x="120" y="8" width="60" height="114" rx="12"/><rect x="130" y="28" width="30" height="14" rx="7" fill="#0077B3" stroke="none"/><g fill="#fff" stroke="none"><circle class="td" cx="138" cy="35" r="2"/><circle class="td" style="animation-delay:.2s" cx="145" cy="35" r="2"/><circle class="td" style="animation-delay:.4s" cx="152" cy="35" r="2"/></g><rect x="140" y="50" width="30" height="14" rx="7"/><rect x="130" y="72" width="22" height="14" rx="7"/><path class="flow" d="M120 40L90 30M120 62L90 64M180 40L210 30M180 62L210 64" stroke="#0077B3"/><g fill="#073652" stroke="none" font-size="11"><g class="alt a"><text x="84" y="34" text-anchor="end" data-en="English" data-bn="ইংরেজি">English</text><text x="216" y="34" data-en="Text" data-bn="লেখা">Text</text></g><g class="alt b"><text x="84" y="68" text-anchor="end" data-en="বাংলা" data-bn="বাংলা">বাংলা</text><text x="216" y="68" data-en="Voice" data-bn="কণ্ঠ">Voice</text></g></g></svg><h3 data-en="Intake in your own words" data-bn="নিজের ভাষায় তথ্য দেওয়া"></h3><p data-en="Patients answer in English, Bangla or a mix, typing or speaking, in the regional style they are comfortable with." data-bn="রোগী ইংরেজি, বাংলা বা দুটো মিশিয়ে, লিখে বা বলে, নিজের আঞ্চলিক ধরনে উত্তর দিতে পারেন।"></p></div>
+ <div class="cc glass"><svg viewBox="0 0 300 130" fill="none" stroke="#073652" stroke-width="1.5" stroke-linecap="round"><rect x="40" y="28" width="11" height="11" rx="2"/><path d="M60 33h50"/><rect x="40" y="50" width="11" height="11" rx="2"/><path d="M60 55h50"/><rect x="40" y="72" width="11" height="11" rx="2"/><path d="M60 77h50"/><rect x="40" y="94" width="11" height="11" rx="2"/><path d="M60 99h50"/><path class="tk" style="animation-delay:0.0s" d="M42.5 33.5l2.5 2.5 4-5" stroke="#0077B3"/><path class="tk" style="animation-delay:0.9s" d="M42.5 55.5l2.5 2.5 4-5" stroke="#0077B3"/><path class="tk" style="animation-delay:1.8s" d="M42.5 99.5l2.5 2.5 4-5" stroke="#0077B3"/><path class="arw" d="M128 65h32m-7-6l7 6-7 6"/><rect x="185" y="14" width="80" height="102" rx="8" stroke="#0077B3"/><circle class="pop" cx="225" cy="40" r="10" fill="#0077B3" stroke="none"/><path d="M220 40l3.5 3.5 6-7" stroke="#fff"/><path class="tk" style="--l:60;animation-delay:2.4s" d="M199 68h52"/><path class="tk" style="--l:60;animation-delay:2.7s" d="M199 80h40"/><path class="tk" style="--l:60;animation-delay:3s" d="M199 92h46"/><circle class="rf" cx="253" cy="80" r="3.5" fill="#e5484d" stroke="none"/></svg><h3 data-en="A summary for the doctor" data-bn="ডাক্তারের জন্য সারাংশ"></h3><p data-en="Answers become structured history sections with patient-reported red flags highlighted, so doctors spend less time collecting and more time caring." data-bn="উত্তরগুলো সাজানো ইতিহাসে পরিণত হয়, রোগীর বলা গুরুত্বপূর্ণ লক্ষণ আলাদা থাকে। ডাক্তারের সময় যায় সেবায়, তথ্য জোগাড়ে নয়।"></p></div>
+ <div class="cc glass"><svg viewBox="0 0 300 130" fill="none" stroke="#073652" stroke-width="1.5"><rect class="bar" x="66" y="32.0" width="5" height="16" rx="2.5" fill="#0077B3" stroke="none" style="animation-delay:-0.00s"/><rect class="bar" x="80" y="25.0" width="5" height="30" rx="2.5" fill="#0077B3" stroke="none" style="animation-delay:-0.12s"/><rect class="bar" x="94" y="29.0" width="5" height="22" rx="2.5" fill="#0077B3" stroke="none" style="animation-delay:-0.24s"/><rect class="bar" x="108" y="20.0" width="5" height="40" rx="2.5" fill="#0077B3" stroke="none" style="animation-delay:-0.36s"/><rect class="bar" x="122" y="27.0" width="5" height="26" rx="2.5" fill="#0077B3" stroke="none" style="animation-delay:-0.48s"/><rect class="bar" x="136" y="23.0" width="5" height="34" rx="2.5" fill="#0077B3" stroke="none" style="animation-delay:-0.60s"/><rect class="bar" x="150" y="31.0" width="5" height="18" rx="2.5" fill="#0077B3" stroke="none" style="animation-delay:-0.72s"/><rect class="bar" x="164" y="21.0" width="5" height="38" rx="2.5" fill="#0077B3" stroke="none" style="animation-delay:-0.84s"/><rect class="bar" x="178" y="28.0" width="5" height="24" rx="2.5" fill="#0077B3" stroke="none" style="animation-delay:-0.96s"/><rect class="bar" x="192" y="25.0" width="5" height="30" rx="2.5" fill="#0077B3" stroke="none" style="animation-delay:-1.08s"/><rect class="bar" x="206" y="30.0" width="5" height="20" rx="2.5" fill="#0077B3" stroke="none" style="animation-delay:-1.20s"/><rect class="bar" x="220" y="33.0" width="5" height="14" rx="2.5" fill="#0077B3" stroke="none" style="animation-delay:-1.32s"/><path class="flow" d="M150 66v8" stroke="#0077B3" stroke-linecap="round"/><rect x="60" y="78" width="180" height="40" rx="12"/><g fill="#073652" stroke="none" font-size="12" text-anchor="middle"><text class="alt a" x="150" y="103" data-en="My head hurts" data-bn="আমার মাথা ঘুরছে">My head hurts</text><text class="alt b" x="150" y="103">মাথা ব্যথা করছে</text></g></svg><h3 data-en="Easy for everyone" data-bn="সবার জন্য সহজ"></h3><p data-en="Speak instead of typing. Patients with lower literacy or who struggle to find the words can still explain what is wrong." data-bn="লেখার বদলে বলুন। কম লেখাপড়া জানা বা কথা গুছিয়ে বলতে কষ্ট হয় এমন মানুষও সমস্যা জানাতে পারেন।"></p></div>
+ </div>
+ <div class="call"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0077B3" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#0077B3"/></svg><span><b data-en="One simple flow." data-bn="একটাই সহজ ধারা।"></b> <span data-en="Same questions, every patient, every dialect." data-bn="সব রোগীর জন্য একই প্রশ্ন, সব আঞ্চলিক ভাষায়।"></span></span></div>
+</div></section>
+<section class="road" id="how"><div class="cw">
+ <div class="pl" data-en="02 · How it works" data-bn="০২ · কীভাবে কাজ করে"></div>
+ <h2 data-en="Tap a stop on the way" data-bn="একটি ধাপে ট্যাপ করুন"></h2>
+ <div class="rd"><div class="trk"><b id="rf"></b></div><div class="nodes" id="nodes"></div></div>
+ <div class="rc"><div class="wc" id="wc"></div><div class="dc glass" id="dc"></div></div>
+</div></section>
+
+<section class="app" id="app"><div class="blob b1"></div><div class="blob b2"></div><div class="wrap">
+ <div class="strip"><div class="qa"><span class="qm">“</span><span id="qt"></span></div><span id="date"></span></div>
+ <div class="pl" data-en="03 · Try it" data-bn="০৩ · নিজে চালান"></div>
+ <h2 data-bn="রোগী বলছেন, ডাক্তার পড়ছেন" data-en="Patient talks, doctor reads"></h2>
+ <p class="sub" data-bn="বাঁ দিকে রোগীর সাথে কথোপকথন, ডান দিকে ডাক্তারের ড্যাশবোর্ড — উত্তর দিলেই সাথে সাথে সাজানো হয়।" data-en="Interview on one side, doctor's dashboard on the other. It fills in live as the patient answers."></p>
+ <div class="agrid">
+  <div class="card glass">
+   <div class="chead"><span data-bn="রোগীর সাক্ষাৎকার" data-en="Patient interview"></span><div style="display:flex;gap:8px;align-items:center"><select id="dia" aria-label="Dialect"><option value="base" data-en="Dialect: Standard" data-bn="আঞ্চলিক: মান"></option><option value="ctg" data-en="Chattogram" data-bn="চট্টগ্রাম"></option><option value="syl" data-en="Sylhet" data-bn="সিলেট"></option><option value="raj" data-en="Rajshahi" data-bn="রাজশাহী"></option></select><span id="step" class="ok"></span></div></div>
+   <div class="prog"><b id="bar"></b></div>
+   <div id="msgs" aria-live="polite"></div>
+   <div id="chips"></div>
+   <form id="f"><button type="button" class="ib" id="mic" aria-label="Voice">🎤</button><input id="inp" autocomplete="off" data-ph-bn="এখানে লিখুন বা মাইকে বলুন…" data-ph-en="Type or tap the mic…"><button class="ib go" aria-label="Send">➤</button></form>
+  </div>
+  <div class="card glass">
+   <div class="chead"><span data-bn="ডাক্তারের ড্যাশবোর্ড" data-en="Doctor dashboard"></span><span id="ready" class="ok" hidden></span></div>
+   <div id="sum"></div>
+   <div class="acts" id="acts" hidden><button class="btn" id="copy"></button><button class="btn ghost" id="redo"></button></div>
+   <div class="note" data-bn="এটি রোগীর নিজের বলা তথ্যের সারাংশ। এটি কোনো রোগ নির্ণয় নয়।" data-en="This summarises what the patient reported. It is not a diagnosis."></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sdg" id="sdg"><div class="wrap">
+ <div class="pl" data-en="04 · Impact" data-bn="০৪ · প্রভাব"></div>
+ <h2 data-bn="সবার জন্য সহজ স্বাস্থ্যসেবা" data-en="Healthcare that's easier for everyone"></h2>
+ <div class="sg">
+  <div><b data-bn="এসডিজি ৩ · সুস্বাস্থ্য ও কল্যাণ" data-en="SDG 3 · Good Health"></b><p data-bn="গোছানো তথ্যে ডাক্তারের সময় বাঁচে, পরামর্শ হয় আরও কার্যকর।" data-en="Organised information saves consultation time and makes visits more effective."></p></div>
+  <div><b data-bn="এসডিজি ১০ · বৈষম্য হ্রাস" data-en="SDG 10 · Reduced Inequalities"></b><p data-bn="নিজের আঞ্চলিক ভাষায় বা কণ্ঠে বললেই চলে। লেখাপড়া কম হলেও সমস্যা নেই।" data-en="Speak in your own dialect or voice. Literacy is no barrier."></p></div>
+  <div><b data-bn="ডাক্তারই সিদ্ধান্ত নেন" data-en="Doctors stay in charge"></b><p data-bn="সিস্টেম শুধু তথ্য সংগ্রহ ও সাজায়। রোগ নির্ণয় বা চিকিৎসা করে না।" data-en="The system only collects and organises. It never diagnoses or treats."></p></div>
+ </div>
+</div></section>
+<section class="rm" id="rm"><div class="cw">
+ <div class="pl" data-en="05 · Roadmap" data-bn="০৫ · পথচলা"></div>
+ <h2 data-en="Built step by step" data-bn="ধাপে ধাপে তৈরি"></h2>
+ <p class="rs" data-en="Where this prototype stands today." data-bn="এই নমুনা সংস্করণটি এখন যে পর্যায়ে আছে।"></p>
+ <div class="tl"><div class="tn done"><i>✓</i><div><b class="lb" data-en="Interview flow" data-bn="সাক্ষাৎকারের ধারা"></b><br><span class="st" data-en="Done" data-bn="সম্পন্ন"></span></div></div><div class="tn done"><i>✓</i><div><b class="lb" data-en="Doctor dashboard" data-bn="ডাক্তারের ড্যাশবোর্ড"></b><br><span class="st" data-en="Done" data-bn="সম্পন্ন"></span></div></div><div class="tn done"><i>✓</i><div><b class="lb" data-en="Voice input" data-bn="ভয়েস ইনপুট"></b><br><span class="st" data-en="Done" data-bn="সম্পন্ন"></span></div></div><div class="tn now"><i></i><div><b class="lb" data-en="Regional styles" data-bn="আঞ্চলিক ধরন"></b><br><span class="st" data-en="In progress" data-bn="চলছে"></span></div></div><div class="tn next"><i></i><div><b class="lb" data-en="Real AI backend" data-bn="পূর্ণাঙ্গ এআই ব্যাকএন্ড"></b><br><span class="st" data-en="Next" data-bn="পরবর্তী"></span></div></div></div>
+</div></section>
+<section class="cta2"><h2 data-en="Ready for clearer consultations?" data-bn="আরও পরিষ্কার পরামর্শের জন্য প্রস্তুত?"></h2><p data-en="Try the interview yourself. It takes about two minutes." data-bn="নিজেই সাক্ষাৎকারটি চালিয়ে দেখুন। সময় লাগবে প্রায় দুই মিনিট।"></p><a class="btn" href="#app" data-en="Start the interview" data-bn="সাক্ষাৎকার শুরু করুন"></a></section>
+<footer><div class="cw">
+<div class="fc"><div><h4 data-en="Product" data-bn="প্রোডাক্ট"></h4><a href="#app" data-en="Interview" data-bn="সাক্ষাৎকার"></a><a href="#app" data-en="Doctor dashboard" data-bn="ডাক্তারের ড্যাশবোর্ড"></a><a href="#how" data-en="How it works" data-bn="কীভাবে কাজ করে"></a></div><div><h4 data-en="Who it helps" data-bn="কাদের জন্য"></h4><a href="#cases" data-en="Patients" data-bn="রোগী"></a><a href="#cases" data-en="Doctors" data-bn="ডাক্তার"></a><a href="#cases" data-en="Every literacy level" data-bn="সব শিক্ষাস্তর"></a></div><div><h4 data-en="Impact" data-bn="প্রভাব"></h4><a href="#sdg" data-en="SDG 3" data-bn="এসডিজি ৩"></a><a href="#sdg" data-en="SDG 10" data-bn="এসডিজি ১০"></a><a href="#sdg" data-en="Not a diagnosis" data-bn="রোগ নির্ণয় নয়"></a></div><div><h4 data-en="Languages" data-bn="ভাষা"></h4><a href="#app" data-en="English" data-bn="ইংরেজি"></a><a href="#app" data-en="বাংলা" data-bn="বাংলা"></a><a href="#app" data-en="Regional styles" data-bn="আঞ্চলিক ধরন"></a></div></div>
+<div class="fb"><p data-en="© 2026 Kotha Barta. It assists information collection and does not diagnose or replace medical professionals." data-bn="© ২০২৬ কথা বার্তা। এটি তথ্য সংগ্রহে সহায়তা করে; রোগ নির্ণয় করে না, চিকিৎসকের বিকল্পও নয়।"></p></div></div></footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let L='en',D='base',i=0,A={},drawn=new Set();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SY=[[/জ্বর|জর\b|fever/i,'জ্বর','Fever'],[/কাশি|cough/i,'কাশি','Cough'],[/মাথা\s*(ব্যথা|ব্যাথা)|মাথাব্যথা|headache/i,'মাথাব্যথা','Headache'],[/বুক(ে)?\s*(ব্যথা|ব্যাথা|চাপ)|chest\s*pain/i,'বুকে ব্যথা','Chest pain',1],[/শ্বাস\s*কষ্ট|শ্বাসকষ্ট|দম\s*বন্ধ|breath/i,'শ্বাসকষ্ট','Shortness of breath',1],[/বমি|vomit|nausea/i,'বমি','Vomiting / nausea'],[/পেট\s*(ব্যথা|ব্যাথা)|stomach|abdominal/i,'পেটে ব্যথা','Abdominal pain'],[/পাতলা\s*পায়খানা|ডায়রিয়া|diarrh/i,'পাতলা পায়খানা','Diarrhoea'],[/দুর্বল|ক্লান্ত|weak|fatigue/i,'দুর্বলতা','Weakness'],[/সর্দি|নাক\s*বন্ধ|runny|cold/i,'সর্দি','Cold'],[/গলা\s*(ব্যথা|ব্যাথা)|sore\s*throat/i,'গলা ব্যথা','Sore throat'],[/মাথা\s*ঘো|dizz/i,'মাথা ঘোরা','Dizziness'],[/রক্ত\s*(পড়|বমি|যাচ্ছ)|bleed/i,'রক্তপাত','Bleeding',1],[/ধড়ফড়|palpit/i,'বুক ধড়ফড়','Palpitations',1],[/অজ্ঞান|faint/i,'অজ্ঞান হওয়া','Fainting',1],[/চুলকা|ফুসকুড়ি|rash|itch/i,'ত্বকে র‍্যাশ/চুলকানি','Skin rash / itch']];
+const HX=[[/ডায়াবেটিস|ডায়াবেটিক|সুগার|diabet|sugar/i,'ডায়াবেটিস','Diabetes'],[/প্রেসার|রক্তচাপ|pressure|hypertens|\bbp\b/i,'উচ্চ রক্তচাপ','High blood pressure'],[/হাঁপানি|এজমা|asthma/i,'হাঁপানি','Asthma'],[/হার্ট|হৃদ|heart/i,'হৃদরোগ','Heart disease'],[/কিডনি|kidney/i,'কিডনি সমস্যা','Kidney problem'],[/গ্যাস্ট্রিক|অম্বল|gastric/i,'গ্যাস্ট্রিক','Gastric']];
+const NONE=/^\s*(না|নাই|নেই|কিছু\s*না|কোনো\s*(ওষুধ|এলার্জি).*নেই|none|no|nothing|nil)\b/i;
+const sym=(t,dict)=>dict.filter(d=>d[0].test(t)).map(d=>({t:d[L==='bn'?1:2],red:d[3]}));
+const V=(bn,en,ctg,syl,raj)=>({bn,en,ctg,syl,raj});
+const STEPS=[
+{k:'name',lbl:['রোগী','Patient'],q:V('আসসালামু আলাইকুম / নমস্কার! আমি কথা বার্তা। ডাক্তার দেখানোর আগে কয়েকটা প্রশ্ন করব। আপনার নাম ও বয়স কত?','Hello! I\'m Kotha Barta. I\'ll ask a few questions before you see the doctor. What\'s your name and age?')},
+{k:'cc',lbl:['প্রধান সমস্যা','Main complaint'],q:V('আজ কী সমস্যা নিয়ে ডাক্তারের কাছে এসেছেন? নিজের মতো করে বলুন।','What brings you to the doctor today? Say it in your own words.','আইজ কী সমস্যা লই আইছইন? নিজর মতো কইন।','আইজ কিতা সমস্যা লইয়া আইছইন? নিজের মতো কইন।','আজ কী সমস্যা নিয়া আইছেন? নিজের মতো কন।')},
+{k:'dur',lbl:['কতদিন ধরে','Duration'],q:V('এই সমস্যা কতদিন ধরে হচ্ছে?','How long has this been going on?','এই সমস্যা কদ্দিন ধইরি অইত্তে?','এই সমস্যা কতদিন ধরি অইতাছে?','এই সমস্যা কদ্দিন ধইর‍্যা হচ্ছে?'),ch:[['আজ থেকে','Since today'],['২-৩ দিন','2-3 days'],['১ সপ্তাহ','1 week'],['১ মাসের বেশি','Over a month']]},
+{k:'sev',lbl:['তীব্রতা','Severity'],q:V('কষ্টটা কতটা? ১ মানে খুব সামান্য, ১০ মানে সহ্য করা যায় না।','How bad is it? 1 is very mild, 10 is unbearable.'),ch:[1,2,3,4,5,6,7,8,9,10].map(n=>[n.toLocaleString('bn-BD'),String(n)])},
+{k:'oth',lbl:['আরও লক্ষণ','Other symptoms'],q:V('আর কোনো সমস্যা আছে? যেমন জ্বর, কাশি, বমি… যা আছে লিখুন।','Any other symptoms? For example fever, cough, vomiting. Tell me what applies.'),ch:[['জ্বর','Fever'],['কাশি','Cough'],['বমি','Vomiting'],['দুর্বলতা','Weakness'],['আর কিছু নেই','Nothing else']]},
+{k:'hx',lbl:['পুরনো রোগ','Medical history'],q:V('আগে থেকে কোনো রোগ আছে কি? যেমন ডায়াবেটিস, প্রেসার, হাঁপানি।','Do you have any long-term conditions, such as diabetes, blood pressure or asthma?'),ch:[['ডায়াবেটিস','Diabetes'],['প্রেসার','Blood pressure'],['হাঁপানি','Asthma'],['কিছু নেই','None']]},
+{k:'med',lbl:['বর্তমান ওষুধ','Current medicines'],q:V('এখন কোনো ওষুধ খাচ্ছেন? নাম জানলে বলুন।','Are you taking any medicines right now? Tell me the names if you know them.','এখন কিছু ওষুধ খাইত্তেন নাকি? নাম জানলে কইন।','এখন কোনো দাওয়াই খাইতাছইন নি? নাম জানলে কইন।','এখন কোনো ওষুধ খাচ্ছেন নাকি? নাম জানলে কন।'),ch:[['কোনো ওষুধ নেই','No medicines']]},
+{k:'alg',lbl:['এলার্জি','Allergies'],q:V('কোনো ওষুধ বা খাবারে এলার্জি আছে?','Any allergies to medicines or food?'),ch:[['নেই','None'],['পেনিসিলিন','Penicillin'],['চিংড়ি / সামুদ্রিক খাবার','Shellfish']]},
+{k:'end',lbl:['অন্যান্য','Anything else'],q:V('শেষ প্রশ্ন: ডাক্তারকে আর কিছু জানাতে চান?','Last one: anything else you want the doctor to know?'),ch:[['আর কিছু না','Nothing more']]}];
+const ST=['ধাপ','Step'],READY=['প্রস্তুত ✓','Ready ✓'];
+const num=n=>L==='bn'?Number(n).toLocaleString('bn-BD'):String(n);
+const q=s=>s.q[L==='en'?'en':'bn']&&(L==='en'?s.q.en:(s.q[D]||s.q.bn));
+
+function applyLang(){
+ document.documentElement.lang=L;
+ $$('[data-bn]').forEach(e=>e.innerHTML=e.dataset[L]);
+ $('#inp').placeholder=$('#inp').dataset['ph'+(L==='bn'?'Bn':'En')];
+ $('#copy').textContent=L==='bn'?'সারাংশ কপি করুন':'Copy summary';
+ $('#redo').textContent=L==='bn'?'নতুন রোগী':'New patient';
+ $('#ready').textContent=READY[L==='bn'?0:1];
+ const w=(L==='bn'?'কথা বলুন, আমরা সাজিয়ে দেব':'Say it your way, we\'ll organise it').split(' ');
+ $('#h1').innerHTML=w.map((x,n)=>`<span class="w" style="animation-delay:${n*.12}s">${x}</span>`).join(' ');
+ $('#step').textContent=ST[L==='bn'?0:1]+' '+num(Math.min(i+1,STEPS.length))+'/'+num(STEPS.length);
+ drawn.clear();$('#sum').innerHTML='';render();post();
+}
+function say(text,who){const d=document.createElement('div');d.className='m '+who;d.textContent=text;$('#msgs').append(d);$('#msgs').scrollTop=1e5}
+function chips(){const c=$('#chips');c.innerHTML='';const s=STEPS[i];if(!s||!s.ch)return;s.ch.forEach((x,n)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.style.animationDelay=n*.05+'s';b.textContent=x[L==='bn'?0:1];b.onclick=()=>send(b.textContent);c.append(b)})}
+function ask(){
+ const s=STEPS[i];$('#chips').innerHTML='';
+ if(!s){return finish()}
+ const t=document.createElement('div');t.className='m bot dots';t.innerHTML='<span></span><span></span><span></span>';$('#msgs').append(t);$('#msgs').scrollTop=1e5;
+ setTimeout(()=>{t.remove();say(q(s),'bot');chips();$('#step').textContent=ST[L==='bn'?0:1]+' '+num(i+1)+'/'+num(STEPS.length);$('#inp').focus({preventScroll:true})},750);
+}
+function send(v){
+ v=v.trim();if(!v||!STEPS[i])return;
+ say(v,'me');A[STEPS[i].k]=v;i++;
+ $('#bar').style.width=(i/STEPS.length*100)+'%';
+ render();ask();
+}
+function finish(){
+ say(L==='bn'?'ধন্যবাদ! আপনার তথ্য ডাক্তারের জন্য প্রস্তুত। ডান পাশে সারাংশ দেখুন।':'Thank you! Your information is ready for the doctor. See the summary on the right.','bot');
+ $('#ready').hidden=false;$('#acts').hidden=false;$('#step').textContent='✓';
+}
+
+function guide(){const t=L==='bn'?['কীভাবে ব্যবহার করবেন','চ্যাটে উত্তর দিন। লিখুন, অপশন চাপুন বা মাইকে বলুন।','ডাক্তারের সারাংশ সাথে সাথে সাজানো হবে, লাল চিহ্নসহ।','সারাংশ কপি করুন বা নতুন রোগী শুরু করুন।']:['How to try it','Answer in the chat. Type, tap a chip or use the mic.',"Watch the doctor's summary fill in live, red flags marked.",'Copy the summary, or start a new patient.'];
+ const ic=['<svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="16" rx="8"/><path d="M10 22l-3 5 8-5"/><rect class="car" x="14" y="11" width="2" height="6" rx="1"/></svg>','<svg viewBox="0 0 32 32"><path class="dr" d="M6 9h20"/><path class="dr" style="animation-delay:.3s" d="M6 16h14"/><path class="dr" style="animation-delay:.6s" d="M6 23h17"/><circle class="fl" cx="26" cy="23" r="2.5"/></svg>','<svg viewBox="0 0 32 32"><rect x="10" y="10" width="16" height="18" rx="4"/><path d="M6 21V8a3 3 0 0 1 3-3h11"/><path class="ck" d="M14 19l3 3 5-6"/></svg>'];
+ return `<div class="gd"><h4>${t[0]}</h4>`+ic.map((x,n)=>`<div class="gs" style="animation-delay:${n*3}s"><span class="gi">${x}</span><span>${t[n+1]}</span></div>`).join('')+'</div>'}
+function sec(k,label,html){if(drawn.has(k+L))return '';drawn.add(k+L);return html}
+function render(){
+ const box=$('#sum');
+ if(!Object.keys(A).length){box.innerHTML=guide();return}
+ box.innerHTML='';
+ const all=(A.cc||'')+' '+(A.oth||'');
+ const ss=sym(all,SY),seen=new Set(),uniq=ss.filter(x=>!seen.has(x.t)&&seen.add(x.t));
+ const red=uniq.filter(x=>x.red).map(x=>x.t);
+ const sevVal=A.sev?String(A.sev).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)):'';
+ const sev=parseInt(sevVal);if(sev>=8)red.push((L==='bn'?'তীব্রতা ':'Severity ')+num(sev)+'/'+num(10));
+ if(red.length)box.insertAdjacentHTML('beforeend',`<div class="flag">⚑ ${L==='bn'?'ডাক্তারের দৃষ্টি আকর্ষণ (রোগীর বলা)':'For doctor\'s attention (patient-reported)'}: ${esc(red.join(', '))}</div>`);
+ STEPS.forEach((s,n)=>{
+  const raw=A[s.k];if(raw===undefined)return;
+  let body;
+  if(s.k==='cc'||s.k==='oth'){const p=sym(raw,SY).filter(x=>!NONE.test(raw));body=(p.length?p.map(x=>`<span class="pill ${x.red?'red':''}">${esc(x.t)}</span>`).join(''):'')+`<p class="q">“${esc(raw)}”</p>`}
+  else if(s.k==='hx'){const p=NONE.test(raw)?[]:sym(raw,HX);body=p.length?p.map(x=>`<span class="pill">${esc(x.t)}</span>`).join('')+`<p class="q">“${esc(raw)}”</p>`:`<p>${esc(NONE.test(raw)?(L==='bn'?'নেই':'None reported'):raw)}</p>`}
+  else if(s.k==='sev'){body=`<p>${esc(raw)} / ${num(10)}</p>`}
+  else body=`<p>${esc(NONE.test(raw)?(L==='bn'?'নেই':'None reported'):raw)}</p>`;
+  const el=document.createElement('div');el.className='sec';
+  if(drawn.has(s.k+L))el.style.animation='none';drawn.add(s.k+L);
+  el.innerHTML=`<h4>${s.lbl[L==='bn'?0:1]}</h4>${body}`;box.append(el);
+ });
+}
+function plain(){
+ const hd=L==='bn'?'কথা বার্তা – পরামর্শ-পূর্ব সারাংশ (রোগীর বলা তথ্য, রোগ নির্ণয় নয়)\n':'Kotha Barta – Pre-consultation summary (patient-reported, not a diagnosis)\n';
+ return hd+STEPS.filter(s=>A[s.k]!==undefined).map(s=>s.lbl[L==='bn'?0:1]+': '+A[s.k]).join('\n');
+}
+$('#f').onsubmit=e=>{e.preventDefault();send($('#inp').value);$('#inp').value=''};
+$$('[data-l]').forEach(b=>b.onclick=()=>{L=b.dataset.l;$$('[data-l]').forEach(x=>x.classList.toggle('on',x.dataset.l===L));applyLang();chips();$$('.dd.open').forEach(x=>x.classList.remove('open'))});
+$('#dia').onchange=e=>{D=e.target.value;if(D!=='base'&&L==='en')document.querySelector('[data-l=bn]').click()};
+$('#copy').onclick=async()=>{await navigator.clipboard.writeText(plain());$('#copy').textContent=L==='bn'?'কপি হয়েছে ✓':'Copied ✓'};
+$('#redo').onclick=()=>{A={};i=0;drawn.clear();$('#msgs').innerHTML='';$('#bar').style.width='0';$('#ready').hidden=true;$('#acts').hidden=true;render();ask()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){const r=new SR();r.interimResults=false;r.onresult=e=>{$('#inp').value=e.results[0][0].transcript};r.onend=()=>$('#mic').classList.remove('rec');
+ $('#mic').onclick=()=>{r.lang=L==='bn'?'bn-BD':'en-US';$('#mic').classList.add('rec');try{r.start()}catch(_){}}}
+else $('#mic').style.display='none';
+
+const MQ=['জ্বর · Fever','মাথাব্যথা · Headache','কাশি · Cough','বুকে ব্যথা · Chest pain','পেটে ব্যথা · Stomach ache','মাথা ঘোরা · Dizziness','ডায়াবেটিস · Diabetes','প্রেসার · Blood pressure','এসডিজি ৩ · SDG 3','এসডিজি ১০ · SDG 10','চাটগাঁইয়া','সিলেটি','রাজশাহী','ঢাকাইয়া'];
+$('#mt').innerHTML=[...MQ,...MQ].map((x,n)=>`<span class="${n%2?'lt':''}">${x}</span>`).join('');
+const hd=document.querySelector('header'),sc=()=>hd.classList.toggle('solid',scrollY>60||hd.classList.contains('menu'));addEventListener('scroll',sc,{passive:true});sc();
+
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const QS={bn:['সমস্যা যত পরিষ্কার, পরামর্শ তত কার্যকর।','নিজের ভাষায় বলুন: বাংলা, ইংরেজি, বা দুটোই।','আপনার কথা ডাক্তারের কাছে সাজানো অবস্থায় পৌঁছায়।','সিস্টেম শুধু গোছায়, সিদ্ধান্ত নেন ডাক্তার।'],en:['The clearer the story, the better the care.','Say it your way: Bangla, English or both.','Your words reach the doctor, already organised.','The system organises. The doctor decides.']};
+let qi=0,hasMoved=false;
+function showQ(){$('#qt').textContent=QS[L][qi%QS[L].length]}
+setInterval(()=>{const e=$('#qt');e.classList.add('vanish');setTimeout(()=>{qi++;showQ();e.classList.remove('vanish')},650)},5500);
+function post(){document.title=L==='bn'?'কথা বার্তা':'Kotha Barta';buildNodes();renderRoad();
+ const m=innerWidth<=720;
+ $('#date').textContent=new Date().toLocaleDateString(L==='bn'?'bn-BD':'en-GB',{weekday:m?undefined:'short',day:'numeric',month:m?'short':'long',year:'numeric'});
+ showQ();$('#lb').textContent=L==='en'?'EN':'বাং';startSim();
+}
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const g=e.target.closest&&e.target.closest('.glass');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+
+const SIM={en:[['b',"What's concerning you today?"],['u',"I've been really tired with achy muscles since yesterday, plus a fever and a sore throat."],['b','Any trouble breathing?'],['u','No, nothing like that.'],['c','A few questions later…'],['b','One last thing: do you have a cough?'],['u','No'],['s','Summary ready for the doctor ✓']],bn:[['b','আজ কী সমস্যা নিয়ে এসেছেন?'],['u','কাল থেকে খুব ক্লান্ত লাগছে, গা ব্যথা, সাথে জ্বর আর গলা ব্যথা।'],['b','শ্বাস নিতে কষ্ট হচ্ছে কি?'],['u','না, ওরকম কিছু না।'],['c','আরও কয়েকটি প্রশ্নের পর…'],['b','শেষ একটা প্রশ্ন: কাশি আছে?'],['u','না'],['s','ডাক্তারের জন্য সারাংশ প্রস্তুত ✓']]};
+let simTok=0;
+function startSim(){
+ const el=$('#sim'),tok=++simTok,S=SIM[L],wait=ms=>new Promise(r=>setTimeout(r,ms));
+ el.innerHTML='';el.classList.remove('fade');
+ const mk=m=>{const d=document.createElement('div');d.className='bub '+m[0];d.innerHTML=m[0]==='b'?'<i>✳</i><span></span>':'<span></span>';return d};
+ if(calm){S.slice(0,4).forEach(m=>{const d=mk(m);d.querySelector('span').textContent=m[1];el.append(d)});return}
+ (async()=>{while(tok===simTok){
+  for(const m of S){
+   if(tok!==simTok)return;
+   const d=mk(m);el.append(d);const sp=d.querySelector('span');
+   if(m[0]==='b'){sp.innerHTML='<em class="dts"><u></u><u></u><u></u></em>';await wait(650);if(tok!==simTok)return}
+   sp.textContent=m[1];
+   [...el.children].slice(0,-4).forEach(c=>{c.classList.add('gone');setTimeout(()=>c.remove(),600)});
+   await wait(m[0]==='c'?1100:1700);
+  }
+  await wait(3000);if(tok!==simTok)return;el.classList.add('fade');await wait(700);el.innerHTML='';el.classList.remove('fade');
+ }})();
+}
+(function(){const hn=$('#hn'),hp=$('#hp');
+ $$('#hn .dd').forEach(dd=>{dd.addEventListener('mouseenter',()=>{hp.style.left=dd.offsetLeft+'px';hp.style.width=dd.offsetWidth+'px';hp.style.opacity=1});dd.querySelector('.ddb').addEventListener('click',()=>{if(innerWidth>900)return;});});
+ hn.addEventListener('mouseleave',()=>hp.style.opacity=0);
+ $('.tools .ddb').addEventListener('click',e=>{e.stopPropagation();e.currentTarget.parentElement.classList.toggle('open')});
+ document.addEventListener('click',()=>$$('.dd.open').forEach(x=>x.classList.remove('open')));
+ $('#burger').onclick=()=>{hd.classList.toggle('menu');sc()};
+ $$('#hn a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('menu');sc()}));
+ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.3}).observe($('#rm'));
+})();
+
+const ROAD=[
+{t:['Answer','উত্তর দিন'],tag:['Stop 01 · about a minute','ধাপ ০১ · প্রায় এক মিনিট'],p:['Type or tap the mic. English, Bangla or a mix is fine, in your own regional style.','লিখুন বা মাইকে বলুন। ইংরেজি, বাংলা বা মিশিয়ে, নিজের আঞ্চলিক ধরনেই চলবে।'],ai:[['Understands English, Bangla and mixed replies','ইংরেজি, বাংলা ও মেশানো উত্তর বোঝে'],['Listens through the mic in bn-BD','মাইকে বাংলা ভাষায় কথা শোনে'],['Adapts question wording to your region','অঞ্চল অনুযায়ী প্রশ্নের ভাষা বদলায়']]},
+{t:['Organise','সাজানো'],tag:['Stop 02 · automatic','ধাপ ০২ · স্বয়ংক্রিয়'],p:['Symptoms, duration, history, medicines and allergies are sorted into clear sections.','লক্ষণ, কতদিন, পুরনো রোগ, ওষুধ ও এলার্জি আলাদা আলাদা অংশে সাজানো হয়।'],ai:[['Pulls out symptoms and duration','লক্ষণ ও সময়কাল আলাদা করে'],['Sorts history, medicines and allergies','পুরনো রোগ, ওষুধ, এলার্জি সাজায়'],['Keeps your own words beside each item','প্রতিটির পাশে আপনার নিজের কথা রাখে']]},
+{t:['Flag','চিহ্নিত করা'],tag:['Stop 03 · automatic','ধাপ ০৩ · স্বয়ংক্রিয়'],p:['Words like breathlessness or chest pain are marked, so the doctor sees them first.','শ্বাসকষ্ট বা বুকে ব্যথার মতো কথা চিহ্নিত হয়, যাতে ডাক্তার আগে দেখেন।'],ai:[['Highlights patient-reported red flags','রোগীর বলা জরুরি লক্ষণ হাইলাইট করে'],['Marks severity of 8 or more','তীব্রতা ৮ বা তার বেশি হলে চিহ্ন দেয়'],['Never names a disease','কখনো রোগের নাম বলে না']]},
+{t:['Review','দেখা'],tag:['Stop 04 · before the visit','ধাপ ০৪ · পরামর্শের আগে'],p:['A clear summary is ready before you walk in. The doctor decides what comes next.','আপনি ঢোকার আগেই পরিষ্কার সারাংশ তৈরি। এরপর কী হবে, ডাক্তার ঠিক করেন।'],ai:[["Builds the doctor's dashboard live",'ডাক্তারের ড্যাশবোর্ড সাথে সাথে বানায়'],['Lets the doctor copy the summary','সারাংশ কপি করার সুযোগ দেয়'],['Leaves every decision to the doctor','সব সিদ্ধান্ত ডাক্তারের হাতে']]}];
+let ri=0,rAuto=!calm,rView=false;
+function rsvg(k){
+ const W='viewBox="0 0 200 90" fill="none" stroke="#F0F8FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"',l=L==='bn'?1:0;
+ if(k===0)return `<svg ${W}><circle class="rip" cx="100" cy="34" r="20"/><circle class="rip" style="animation-delay:1s" cx="100" cy="34" r="20"/><rect x="92" y="18" width="16" height="30" rx="8" fill="#F0F8FF"/><path d="M82 38a18 18 0 0 0 36 0M100 56v12M90 68h20"/></svg>`;
+ if(k===1){const c=(y,t,dl,col)=>`<g class="chp" style="animation-delay:${dl}s"><rect x="56" y="${y}" width="88" height="20" rx="10" fill="rgba(240,248,255,.24)"/><circle cx="68" cy="${y+10}" r="3.5" fill="${col}" stroke="none"/><text x="78" y="${y+14}" fill="#F0F8FF" stroke="none" font-size="11">${t}</text></g>`;
+  const T=l?['জ্বর','৩ দিন','ডায়াবেটিস']:['Fever','3 days','Diabetes'];return `<svg ${W}>${c(8,T[0],0,'#F0F8FF')}${c(34,T[1],.5,'#F0F8FF')}${c(60,T[2],1,'#ff8a8f')}</svg>`}
+ if(k===2)return `<svg ${W}><path d="M30 26h34M30 44h24M30 62h30" opacity=".75"/><path d="M104 12v68"/><path d="M104 14h44l-10 14 10 14h-44" fill="#F0F8FF" stroke="none"/><circle class="rf" cx="158" cy="28" r="4" fill="#ff8a8f" stroke="none"/></svg>`;
+ return `<svg ${W}><rect x="68" y="6" width="64" height="78" rx="10"/><circle cx="100" cy="24" r="8" fill="#F0F8FF" stroke="none"/><path d="M96 24l3 3 5-6" stroke="#0077B3"/><path d="M80 46h40M80 56h30M80 66h36"/><circle class="rf" cx="124" cy="56" r="3.5" fill="#ff8a8f" stroke="none"/><rect class="scan" x="72" y="10" width="56" height="3" rx="1.5" fill="#F0F8FF" stroke="none"/></svg>`}
+function buildNodes(){const l=L==='bn'?1:0;$('#nodes').innerHTML=ROAD.map((r,n)=>`<button class="nd" data-i="${n}"><i></i><span>${r.t[l]}</span></button>`).join('')}
+function renderRoad(){
+ const R=ROAD[ri],l=L==='bn'?1:0,last=ri===ROAD.length-1;
+ $$('#nodes .nd').forEach((b,n)=>{b.className='nd '+(n===ri?'on':n<ri?'done':'');b.querySelector('i').textContent=n<ri?'✓':'0'+(n+1)});
+ $('#rf').style.width=(ri/(ROAD.length-1)*100)+'%';
+ $('#wc').innerHTML=`<div class="sw"><small>${R.tag[l]}</small><h3>${R.t[l]}</h3><p>${R.p[l]}</p><a class="btn" id="nx" href="${last?'#app':'#how'}">${last?(l?'এখনই চালান':'Try it now'):(l?'পরের ধাপ':'Next stop')}</a></div>`;
+ $('#dc').innerHTML=`<div class="sw"><div class="dh">${l?'এখানে যা হয়':'What it does here'}</div>${rsvg(ri)}<ul>${R.ai.map((a,n)=>`<li style="animation-delay:${n*.12}s"><b class="cb">✓</b>${a[l]}</li>`).join('')}</ul></div>`;
+ $('#nx').onclick=e=>{rAuto=false;if(!last){e.preventDefault();ri++;renderRoad()}};
+}
+$('#nodes').onclick=e=>{const b=e.target.closest('.nd');if(!b)return;rAuto=false;ri=+b.dataset.i;renderRoad()};
+new IntersectionObserver(es=>es.forEach(e=>rView=e.isIntersecting),{threshold:.35}).observe($('#how'));
+setInterval(()=>{if(rAuto&&rView){ri=(ri+1)%ROAD.length;renderRoad()}},6500);
+applyLang();ask();
+</script>
+</body>
+</html>
